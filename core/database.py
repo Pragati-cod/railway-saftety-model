@@ -23,6 +23,9 @@ def init_db():
 
 
 def log_alert(time, severity, action, source, status):
+    # Ensure table exists before inserting
+    init_db()
+
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
 
@@ -33,3 +36,7 @@ def log_alert(time, severity, action, source, status):
 
     conn.commit()
     conn.close()
+
+
+# Automatically create database + table when file loads
+init_db()
